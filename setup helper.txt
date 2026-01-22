@@ -1,0 +1,38 @@
+za pokretanje projekta:
+potrebno pokrenuti docker
+(my sql workbench da bi se videla baza)
+
+u terminalu:	python manage.py runserver	-	pokretanje servera
+u browseru navigirati na:	http://127.0.0.1:8000/home/
+
+
+
+
+
+potsetnik:
+
+terminal:
+python manage.py showmigrations			-	prikazuje da li ima migracija novih
+python manage.py makemigrations
+python manage.py migrate			-	updejtovanje baze
+
+
+python manage.py runserver			-	pokretanje servera
+python manage.py createsuperuser		-	kreiranje usperusera
+
+
+settings:
+database:
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'baza',
+        'USER': 'root',
+        'PASSWORD': '123',
+        'HOST': '127.0.0.1',
+        'PORT': '3307'
+
+
+superuser:
+superuser-admin:
+	username:	superuser, vladana
+	password:	123
+	email:		N/A

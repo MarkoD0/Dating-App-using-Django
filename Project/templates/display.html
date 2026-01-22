@@ -1,0 +1,28 @@
+display.html:
+{% extends 'base_for_pages.html' %}
+
+{% block content %}
+    <ul>
+        {% for hobby in poslato %}
+            <li>{{ hobby.name }}</li>
+        {% endfor %}
+    </ul>
+    <p>
+        <a href="{% url 'add_new' %}">Add a New Hobby</a>
+    </p>
+{% endblock %}
+
+
+add_new.html:
+{% extends 'base_for_pages.html' %}
+
+{% block content %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Hobby</button>
+    </form>
+    <p>
+        <a href="{% url 'display' %}">Back to Hobby List</a>
+    </p>
+{% endblock %}

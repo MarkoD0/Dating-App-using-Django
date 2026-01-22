@@ -1,0 +1,12 @@
+{% extends 'base_for_pages.html' %}
+
+{% block content %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Hobby</button>
+    </form>
+    <p>
+        <a href="{% url 'display' %}">Back to Hobby List</a>
+    </p>
+{% endblock %}

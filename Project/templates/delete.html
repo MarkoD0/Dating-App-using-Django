@@ -1,0 +1,46 @@
+<!--* Marko Dasic 2022/0731 -->
+<!--* Pavle Kotlajic 2021/0596 -->
+
+{% extends 'base_for_pages.html' %}
+
+{% block content %}
+
+<div class="profile_user_all">
+    {% if user.picture %}
+        <img src="{{ user.picture.url }}" alt="{{ user.username }}'s profile picture" class="profile-picture2" width="900" height="900" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+    {% else %}
+        <img src="/media/default_avatar.jpg" alt="Default profile picture" class="profile-picture2" width="900" height="900" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+    {% endif %}
+</div>
+
+<div class="delete-profile-container">
+    <h1 class="delete-profile-container-h1">Delete Profile</h1>
+    <div class="delete-profile-buttons">
+        <button class="delete-profile-confirm" onclick="showConfirm()">Yes</button>
+        <button class="delete-profile-return" onclick="goBack()">Return to the previous page</button>
+    </div>
+    <div class="delete-profile-confirm-delete" id="confirmDelete" style="display: none;">
+        <p class="delete-profile-confirm-delete-question">Are you sure you want to delete your profile?</p>
+        <form id="deleteProfileForm" method="POST" action="{% url 'delete_user' user.id %}">
+            {% csrf_token %}
+            <button type="submit" class="delete-profile-confirm">Confirm</button>
+            <button type="button" class="delete-profile-return" onclick="hideConfirm()">Cancel</button>
+        </form>
+    </div>
+</div>
+</div>
+<script>
+function showConfirm() {
+    document.getElementById('confirmDelete').style.display = 'block';
+}
+
+function hideConfirm() {
+    document.getElementById('confirmDelete').style.display = 'none';
+}
+
+function goBack() {
+    window.history.back();
+}
+</script>
+
+{% endblock %}
